@@ -285,17 +285,20 @@ class WayVM(app: Application) : AndroidViewModel(app) {
         palette = p; font = f; Prefs.sp.edit().putInt("palette", p).putInt("font", f).apply()
     }
 
+    @JvmName("setDimValue")
     fun setDim(d: Float) { dim = d; Prefs.sp.edit().putFloat("dim", d).apply() }
     fun setWalls(l: List<String>) { wallpapers = l; Prefs.putList("walls_json", "walls", l) }
     fun setCrossfade(sec: Int) { Prefs.crossfadeSec = sec; crossfadeSec = sec.coerceIn(0, 12) }
     fun setBtAuto(on: Boolean) { Prefs.btAutoPlay = on; btAutoPlay = on }
 
+    @JvmName("setSpeedValue")
     fun setSpeed(v: Float) {
         val clean = v.coerceIn(0.5f, 2.5f)
         controller?.playbackParameters = PlaybackParameters(clean, pitch)
         speed = clean
     }
 
+    @JvmName("setPitchValue")
     fun setPitch(v: Float) {
         val clean = v.coerceIn(0.5f, 2f)
         controller?.playbackParameters = PlaybackParameters(speed, clean)
@@ -345,7 +348,9 @@ class WayVM(app: Application) : AndroidViewModel(app) {
         else { c.addMediaItem(item(s)); queueVer++ }
     }
 
+    @JvmName("setSlidesValue")
     fun setSlides(l: List<String>) { slides = l; Slides.saveList(l) }
+    @JvmName("setSlidesOnValue")
     fun setSlidesOn(b: Boolean) { slidesOn = b; Prefs.sp.edit().putBoolean("slides_on", b).apply() }
 
     fun reloadVideoStats() {
@@ -367,6 +372,7 @@ class WayVM(app: Application) : AndroidViewModel(app) {
     }
 
     fun setPreset(i: Int) { wallPreset = i; Prefs.sp.edit().putInt("wall_preset", i).apply() }
+    @JvmName("setAnimThemeValue")
     fun setAnimTheme(i: Int) { animTheme = i.coerceIn(0, AnimThemes.lastIndex); Prefs.sp.edit().putInt("anim_theme", animTheme).apply() }
 
     fun refreshAiModel() {
