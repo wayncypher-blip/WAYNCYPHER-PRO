@@ -40,8 +40,8 @@ import java.nio.ByteBuffer
 
 object AudioTrimmer {
     /**
-     * Cuts [startMs..endMs] from [srcUri] into an M4A (AAC-LC) file saved to MediaStore.
-     * Uses lossless remux for M4A/AAC sources and fast MediaCodec decode->AAC encode for MP3/WAV/FLAC/OGG.
+     * Cuts startMs through endMs from srcUri into an M4A (AAC-LC) file saved to MediaStore.
+     * Uses lossless remux for M4A/AAC sources and fast MediaCodec decode -> AAC encode for MP3/WAV/FLAC/OGG.
      */
     fun trimToM4a(
         ctx: Context,
