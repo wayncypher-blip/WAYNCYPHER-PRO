@@ -600,8 +600,9 @@ fun AlbumTab(vm: WayVM, open: (Detail) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) { Text("${groups.size} Albums", color = Color.White.copy(.75f)) }
-        gridItems(groups.size, key = { groups[it].first().albumId }) { i ->
-            val l = groups[i]; val s = l.first()
+        gridItems(groups, key = { it.first().albumId }) { l ->
+            val s = l.first()
+            val i = groups.indexOf(l)
             val name = s.album.ifBlank { "Unknown album" }
             Column(Modifier.entrance(i).clickable { open(Detail(name, "album", s.albumId.toString())) }) {
                 Box(Modifier.fillMaxWidth().aspectRatio(1f)) {

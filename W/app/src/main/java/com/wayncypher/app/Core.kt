@@ -231,7 +231,7 @@ object LrcLib {
     fun fetchBest(song: Song): LrcResult? {
         val title = cleanTitle(song.title).ifBlank { song.title }
         val artist = song.artist.takeUnless { it.equals("<unknown>", true) || it.equals("Unknown Artist", true) } ?: ""
-        val durSec = (song.dur / 1000L).toInt()
+        val durSec = (song.duration / 1000L).toInt()
         if (artist.isNotBlank()) {
             val url = buildString {
                 append("$BASE/get?track_name=${enc(title)}&artist_name=${enc(artist)}")
@@ -639,7 +639,7 @@ object QueueStore {
         if (a.length() == 0) return null
         val ids = List(a.length()) { a.getLong(it) }
         SavedQueue(
-            ids = ids,
+            songIds = ids,
             index = Prefs.sp.getInt("q_idx", 0).coerceIn(0, ids.lastIndex),
             posMs = Prefs.sp.getLong("q_pos", 0L).coerceAtLeast(0L),
             shuffle = Prefs.sp.getBoolean("q_shuf", false),

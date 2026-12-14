@@ -171,8 +171,8 @@ fun VideoList(vm: WayVM, act: MainActivity, title: String?, list: List<Video>, o
             GridCells.Adaptive(155.dp), contentPadding = PaddingValues(12.dp, 4.dp, 12.dp, 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            gridItems(shown.size, key = { shown[it].id }) { i ->
-                val v = shown[i]
+            gridItems(shown, key = { it.id }) { v ->
+                val i = shown.indexOf(v)
                 val resumeMs = VideoStats.getPos(v.uri.toString())
                 Box(Modifier.entrance(i).aspectRatio(1.4f).clip(RoundedCornerShape(16.dp)).background(Color.Black.copy(.5f)).clickable { open(i) }) {
                     AsyncImage(v.uri, v.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

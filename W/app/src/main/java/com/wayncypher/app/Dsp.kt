@@ -18,6 +18,7 @@ import kotlin.math.sign
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tanh
+import kotlin.math.tan
 
 /**
  * Real-time DSP parameters shared between AudioFx / Video player and WaynDsp.
